@@ -1,0 +1,37 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Stage 1: Checking out the source code...'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Stage 2: Building the application...'
+                sh 'ls -l'
+            }
+        }
+
+        stage('Verify') {
+            steps {
+                echo 'Stage 3: Verifying website...'
+                sh 'cat index.html'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo '🎉 Pipeline executed successfully!'
+        }
+
+        failure {
+            echo '❌ Pipeline failed.'
+        }
+    }
+}
